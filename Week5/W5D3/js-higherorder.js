@@ -1,3 +1,12 @@
+/*
+PROMPT:
+Act as a JavaScript teacher. Your job is to generate a .js file with detailed comments that teaches a student 
+that is a beginner in JavaScript about callback and higher order functions. Include examples and console.log() 
+statements that help explain the concept to the student. For conciseness, ensure that the file is less than 200 
+lines in total.
+*/
+
+
 // ============================================================================
 // JAVASCRIPT LESSON: CALLBACKS & HIGHER-ORDER FUNCTIONS
 // ============================================================================
@@ -106,10 +115,3 @@ console.log("Triple 7 is:", triple(7)); // Outputs: 21
 // ============================================================================
 
 
-// PROMPT:
-/*
-Act as a JavaScript teacher. Your job is to generate a .js file with detailed comments that teaches a student 
-that is a beginner in JavaScript about callback and higher order functions. Include examples and console.log() 
-statements that help explain the concept to the student. For conciseness, ensure that the file is less than 200 
-lines in total.
-*/
