@@ -17,7 +17,7 @@ class Employee {
 // Derived class
 class PermanentEmployee extends Employee {
   constructor(name, id, salary, bonus) {
-    super(name, id, salary); // call parent constructor
+    super(name, id, salary); 
     this.bonus = bonus;
   }
 
