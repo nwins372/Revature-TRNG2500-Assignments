@@ -24,3 +24,4 @@ function displayStudent(name, age, ...subjects) {
 }
 
 displayStudent("jamie", 29, "Math", "Physics", "History");
+
