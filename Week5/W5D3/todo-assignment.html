@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo App</title>
+</head>
+
+<body>
+    <h2>To-Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button id="addBtn">Add</button>
+    <button id="deleteBtn">Delete All Tasks</button>
+    <p id="message"></p>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        document.body.style.background = "grey";
+        const taskInput = document.getElementById('taskInput');
+        const addBtn = document.getElementById('addBtn');
+        const taskList = document.getElementById('taskList');
+        const message = document.getElementById('message');
+        const deleteBtn = document.getElementById("deleteBtn");
+        let tasks = [];
+
+        deleteBtn.addEventListener("click", (event) => {
+            tasks = [];
+            message.textContent = "Deleted all tasks.";
+            renderTasks();
+        });
+
+        function addTask() {
+            const text = taskInput.value.trim();
+
+            if (text === '') {
+                message.textContent = 'Please enter a task.';
+                return;
+            }
+
+            if (text.length > 25) {
+                message.textContent = 'Task must be 25 characters or less.';
+                return;
+            }
+
+            tasks.push({ text: text, completed: false });
+            taskInput.value = '';
+            message.textContent = 'Task added: ' + text;
+            renderTasks();
+        }
+
+        function toggleTask(index) {
+            tasks[index].completed = !tasks[index].completed;
+            message.textContent = tasks[index].completed ? 'Task completed: ' + tasks[index].text : 'Task reopened: ' + tasks[index].text;
+
+            renderTasks();
+        }
+
+        function deleteTask(index) {
+            const removed = tasks[index].text;
+            tasks.splice(index, 1);
+            message.textContent = `Removed task : ${removed}`;
+            renderTasks();
+        }
+
+        function renderTasks() {
+            taskList.innerHTML = '';
+            tasks.forEach(function (task, index) {
+                const taskEntry = document.createElement('li');
+                taskEntry.textContent = task.text;
+                if (task.completed) {
+                    taskEntry.textContent += " (COMPLETED)";
+                    taskEntry.style.textDecoration = "line-through";
+                }
+
+                const toggleBtn = document.createElement('button');
+                toggleBtn.textContent = task.completed ? 'Undo' : 'Done';
+                toggleBtn.addEventListener('click', function () {
+                    toggleTask(index);
+                });
+
+                const deleteTaskBtn = document.createElement("button");
+                deleteTaskBtn.textContent = "Delete Task";
+                deleteTaskBtn.addEventListener("click", function () {
+                    deleteTask(index);
+                });
+
+                taskEntry.appendChild(deleteTaskBtn);
+                taskEntry.appendChild(toggleBtn);
+                taskList.appendChild(taskEntry);
+            });
+        }
+
+        addBtn.addEventListener('click', addTask);
+    </script>
+</body>
+</html>

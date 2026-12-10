@@ -50,8 +50,13 @@
         // Shows the message in the message element.
         usernameEl.addEventListener("input", (event) => {
             let msgEl = document.getElementById("message");
-            msgEl.innerHTML = `You are typing: ${usernameEl.value}`;
+            msgEl.innerHTML = `Username: ${usernameEl.value}`;
     });
+
+        passwordEl.addEventListener("keyup", (event) => {
+            let msgEl = document.getElementById("message");
+            msgEl.innerHTML = `Password Length: ${passwordEl.value.length}`;
+        });
 
 
 
