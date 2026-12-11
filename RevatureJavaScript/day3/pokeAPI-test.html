@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéDex</title>
+    <style>
+        :root {
+            --bg: #0f1220;
+            --card: #1a1f36;
+            --card-2: #232a4a;
+            --text: #e8eaf6;
+            --muted: #8b93b8;
+            --accent: #ffcb05;
+            --accent-2: #3b5bdb;
+            --danger: #ff5c7a;
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background:
+                radial-gradient(1200px 600px at 10% -10%, #2a3160 0%, transparent 60%),
+                radial-gradient(900px 500px at 110% 10%, #3b1f4a 0%, transparent 55%),
+                var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem 4rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            margin: 0 0 0.25rem;
+            letter-spacing: 1px;
+        }
+
+        h1 span { color: var(--accent); }
+
+        header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 0.5rem;
+            width: min(560px, 100%);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input {
+            flex: 1 1 200px;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius);
+            border: 1px solid #2c3358;
+            background: var(--card);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--accent-2);
+            box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.35);
+        }
+
+        .search-bar button {
+            padding: 0.85rem 1.3rem;
+            border: none;
+            border-radius: var(--radius);
+            background: var(--accent);
+            color: #1a1a1a;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.15s, filter 0.2s;
+        }
+
+        .search-bar button:hover { filter: brightness(1.08); }
+        .search-bar button:active { transform: scale(0.97); }
+
+        .search-bar button.ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid #2c3358;
+        }
+
+        .search-bar button.ghost:hover {
+            background: var(--card-2);
+            filter: none;
+        }
+
+        #result {
+            width: min(560px, 100%);
+        }
+
+        .card {
+            background: linear-gradient(160deg, var(--card) 0%, var(--card-2) 100%);
+            border: 1px solid #2c3358;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            animation: pop-in 0.35s ease-out;
+        }
+
+        @keyframes pop-in {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .sprite-wrap {
+            flex: 0 0 auto;
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle, rgba(255, 203, 5, 0.18), transparent 70%);
+        }
+
+        .sprite-wrap img {
+            width: 120px;
+            height: 120px;
+            image-rendering: pixelated;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-6px); }
+        }
+
+        .card-title h2 {
+            margin: 0 0 0.25rem;
+            font-size: 1.6rem;
+            text-transform: capitalize;
+        }
+
+        .card-title .dex-id {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .type-badges {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #fff;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .meta-box {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            padding: 0.6rem 0.8rem;
+            text-align: center;
+        }
+
+        .meta-box .label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .meta-box .value {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            margin: 1.2rem 0 0.5rem;
+        }
+
+        .ability-list {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .ability {
+            background: var(--card-2);
+            border: 1px solid #2c3358;
+            padding: 0.3rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            text-transform: capitalize;
+        }
+
+        .ability.hidden {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: 110px 1fr 40px;
+            align-items: center;
+            gap: 0.6rem;
+            margin: 0.35rem 0;
+            font-size: 0.85rem;
+        }
+
+        .stat-row .stat-name {
+            text-transform: capitalize;
+            color: var(--muted);
+        }
+
+        .stat-track {
+            height: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #3b5bdb, #ffcb05);
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .stat-value {
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .error {
+            background: rgba(255, 92, 122, 0.12);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .loading {
+            text-align: center;
+            color: var(--muted);
+            padding: 2rem;
+        }
+
+        .loading .spinner {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto 0.75rem;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Poké<span>Dex</span></h1>
+        <p>Search any Pokémon by name or number</p>
+    </header>
+
+    <div class="search-bar">
+        <input type="text" id="pokemonInput" placeholder="e.g. pikachu or 25" autocomplete="off">
+        <button onclick="getPokemon()">Search</button>
+        <button class="ghost" onclick="randomPokemon()">Random</button>
+    </div>
+
+    <div id="result">
+        <div class="loading">
+            <div class="spinner"></div>
+            Search for a Pokémon to begin
+        </div>
+    </div>
+
+    <script>
+        const TYPE_COLORS = {
+            normal: "#a8a77a", fire: "#ee8130", water: "#6390f0", electric: "#f7d02c",
+            grass: "#7ac74c", ice: "#96d9d6", fighting: "#c22e28", poison: "#a33ea1",
+            ground: "#e2bf65", flying: "#a98ff3", psychic: "#f95587", bug: "#a6b91a",
+            rock: "#b6a136", ghost: "#735797", dragon: "#6f35fc", dark: "#705746",
+            steel: "#b7b7ce", fairy: "#d685ad"
+        };
+
+        const input = document.getElementById("pokemonInput");
+        const result = document.getElementById("result");
+
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") getPokemon();
+        });
+
+        async function getPokemon() {
+            const query = input.value.trim().toLowerCase();
+            if (!query) return;
+            await fetchAndRender(query);
+        }
+
+        async function randomPokemon() {
+            const id = Math.floor(Math.random() * 1025) + 1;
+            input.value = id;
+            await fetchAndRender(id);
+        }
+
+        async function fetchAndRender(query) {
+            result.innerHTML = `<div class="loading"><div class="spinner"></div>Loading…</div>`;
+
+            try {
+                const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${query}`);
+                if (!res.ok) throw new Error(`No Pokémon found for "${query}"`);
+                const data = await res.json();
+                render(data);
+            } catch (err) {
+                result.innerHTML = `<div class="error">${err.message}</div>`;
+            }
+        }
+
+        function render(data) {
+            const sprite = data.sprites.front_default
+                || data.sprites.other?.["official-artwork"]?.front_default
+                || "";
+            const artwork = data.sprites.other?.["official-artwork"]?.front_default;
+
+            const types = data.types.map(t => {
+                const name = t.type.name;
+                return `<span class="badge" style="background:${TYPE_COLORS[name] || "#666"}">${name}</span>`;
+            }).join("");
+
+            const abilities = data.abilities.map(a =>
+                `<span class="ability ${a.is_hidden ? "hidden" : ""}">${a.ability.name}${a.is_hidden ? " (hidden)" : ""}</span>`
+            ).join("");
+
+            const stats = data.stats.map(s => {
+                const pct = Math.min(s.base_stat, 150) / 150 * 100;
+                return `
+                    <div class="stat-row">
+                        <span class="stat-name">${s.stat.name}</span>
+                        <div class="stat-track"><div class="stat-fill" data-pct="${pct}"></div></div>
+                        <span class="stat-value">${s.base_stat}</span>
+                    </div>`;
+            }).join("");
+
+            result.innerHTML = `
+                <div class="card">
+                    <div class="card-top">
+                        <div class="sprite-wrap">
+                            <img src="${sprite || artwork}" alt="${data.name}">
+                        </div>
+                        <div class="card-title">
+                            <h2>${data.name}</h2>
+                            <span class="dex-id">#${String(data.id).padStart(4, "0")}</span>
+                            <div class="type-badges">${types}</div>
+                        </div>
+                    </div>
+
+                    <div class="meta-grid">
+                        <div class="meta-box">
+                            <span class="label">Height</span>
+                            <span class="value">${(data.height / 10).toFixed(1)} m</span>
+                        </div>
+                        <div class="meta-box">
+                            <span class="label">Weight</span>
+                            <span class="value">${(data.weight / 10).toFixed(1)} kg</span>
+                        </div>
+                        <div class="meta-box">
+                            <span class="label">Base XP</span>
+                            <span class="value">${data.base_experience ?? "—"}</span>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Abilities</div>
+                    <div class="ability-list">${abilities}</div>
+
+                    <div class="section-title">Base Stats</div>
+                    ${stats}
+                </div>
+            `;
+
+            // Animate stat bars after the DOM is inserted
+            requestAnimationFrame(() => {
+                document.querySelectorAll(".stat-fill").forEach(bar => {
+                    bar.style.width = bar.dataset.pct + "%";
+                });
+            });
+        }
+
+        // // Load a default Pokémon on page open
+        // window.addEventListener("DOMContentLoaded", () => {
+        //     input.value = "pikachu";
+        //     fetchAndRender("pikachu");
+        // });
+    </script>
+</body>
+</html>

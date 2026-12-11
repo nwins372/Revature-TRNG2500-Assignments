@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokeAPI</title>
+    <style>
+        #result { margin-top: 1em; }
+        #result img { image-rendering: pixelated; width: 96px; height: 96px; }
+        .stat-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+        .stat-bar { height: 10px; background: #4caf50; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h2>Pokemon API Test</h2>
+
+    <input type="text" id="pokemonInput" placeholder="Enter Pokemon name or ID">
+    <button onclick="getPokemon()">Search</button>
+
+    <div id="result"></div>
+
+    <script>
+        document.body.style.background = "lightgrey";
+        async function getPokemon() {
+            const query = document.getElementById("pokemonInput").value.trim().toLowerCase();
+            const result = document.getElementById("result");
+
+            try {
+                const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${query}`);
+                if (!res.ok) throw new Error(`Pokemon not found (${res.status})`);
+                const data = await res.json();
+
+                const types = data.types.map(t => t.type.name).join(", ");
+                const abilities = data.abilities
+                    .map(a => a.ability.name + (a.is_hidden ? " (hidden)" : ""))
+                    .join(", ");
+
+                result.innerHTML = `
+                    <img src="${data.sprites.front_default}" alt="${data.name}">
+                    <h3>${data.name} (#${data.id})</h3>
+                    <p><strong>Types:</strong> ${types}</p>
+                    <p><strong>Height:</strong> ${data.height / 10} m &nbsp;
+                       <strong>Weight:</strong> ${data.weight / 10} kg</p>
+                    <p><strong>Base XP:</strong> ${data.base_experience}</p>
+                    <p><strong>Abilities:</strong> ${abilities}</p>
+                `;
+            } catch (err) {
+                result.innerHTML = `<p style="color:red;">${err.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
