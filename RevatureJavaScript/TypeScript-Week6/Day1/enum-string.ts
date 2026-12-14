@@ -39,10 +39,10 @@ console.log(getUserTypeString(UserType.Teacher));
 console.log(getUserTypeString(UserType.LabStaff));
 console.log(getUserTypeString(UserType.Management));
 
-const user =  {
-    name: "Brett",
-    type: UserType.Teacher
-};
-console.log();
-console.log(JSON.stringify(user));
+// const user =  {
+//     name: "Brett",
+//     type: UserType.Teacher
+// };
+// console.log();
+// console.log(JSON.stringify(user));
 
