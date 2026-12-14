@@ -204,3 +204,20 @@ const payments: Payable[] = [
 ];
 
 payments.forEach(payment => console.log(`8. ${payment.pay(500)}`));
+
+/*
+Difference between an abstract class and an interface:
+
+1. Abstract classes can contain both implemented methods
+   (real code) and abstract methods that subclasses must implement.
+
+2. Interfaces define a contract that a class must follow.
+   They describe the required properties and methods.
+
+3. A class can extend only ONE class (including an abstract class).
+
+4. A class can implement MULTIPLE interfaces.
+
+5. Abstract classes can also contain constructors and instance fields,
+   while interfaces do not create objects or provide method implementations.
+*/
