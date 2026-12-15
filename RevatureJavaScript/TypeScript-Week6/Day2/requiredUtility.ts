@@ -5,9 +5,9 @@ interface EmployeeDupe {
     department?: string;
 }
 
-type completeEmployee = Required<EmployeeDupe>;
+type CompleteEmployee = Required<EmployeeDupe>;
 
-const employee2 : CompleteEmployee = {
+const employee23 : CompleteEmployee = {
     id: 1001, 
     name: "R", 
     salary: 400000, 
@@ -17,4 +17,4 @@ const employee2 : CompleteEmployee = {
 // if you remove a property, there will be an error
 // Required means all properties are required
 
-console.log(employee2);
+console.log(employee23);
