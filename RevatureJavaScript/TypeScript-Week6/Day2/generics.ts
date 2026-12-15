@@ -101,3 +101,17 @@ Insert elements into both stacks, display their contents,
 
 
 */
+
+
+console.log();
+
+// Default generic type
+interface Container<T = string> {
+    value: T;
+}
+
+const stringContainer : Container = {value: "someString"};
+console.log(stringContainer.value);
+
+const numberContainer: Container<number> = {value: 123};
+console.log(numberContainer.value);

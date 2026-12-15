@@ -41,3 +41,5 @@ numberStack.push(20);
 numberStack.push(30);
 
 console.log(numberStack.display());
+
+
