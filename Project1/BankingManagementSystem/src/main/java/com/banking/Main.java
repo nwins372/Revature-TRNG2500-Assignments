@@ -79,7 +79,7 @@ public class Main {
                 // Withdraw money from existing account
                 case 5:
                     long wAcc = InputUtility.readLong(sc, "Account number: ");
-                    double wAmt = Double.parseDouble(InputUtility.readLine(sc, "Amount: "));
+                    double wAmt = InputUtility.readDouble(sc, "Amount: ");
                     try {
                         bo.withdraw(wAcc, wAmt);
                         System.out.println("Withdrawal successful.");
@@ -103,7 +103,7 @@ public class Main {
                     long fromAcc = InputUtility.readLong(sc, "Sender account number: ");
                     long toAcc = InputUtility.readLong(sc, "Receiver account number: ");
                     try {
-                        double tAmt = Double.parseDouble(InputUtility.readLine(sc, "Amount: "));
+                        double tAmt = InputUtility.readDouble(sc, "Amount: ");
                         bo.transfer(fromAcc, toAcc, tAmt);
                         System.out.println("Transfer successful.");
                     } catch (Exception e) {

@@ -1,0 +1,13 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+BankingManagementSystem,com.banking.utility,InputUtility,61,0,2,0,25,0,6,0,5,0
+BankingManagementSystem,com.banking.utility,AccountNumberGenerator,5,13,0,0,2,2,2,2,2,2
+BankingManagementSystem,com.banking,Main,308,0,12,0,78,0,12,0,2,0
+BankingManagementSystem,com.banking.database,DBConnection,31,30,0,0,10,7,1,2,1,2
+BankingManagementSystem,com.banking.exception,InvalidAccountException,0,4,0,0,0,2,0,1,0,1
+BankingManagementSystem,com.banking.exception,InsufficientBalanceException,0,4,0,0,0,2,0,1,0,1
+BankingManagementSystem,com.banking.model,Customer,61,15,0,0,16,6,10,1,10,1
+BankingManagementSystem,com.banking.model,Account,87,0,0,0,26,0,13,0,13,0
+BankingManagementSystem,com.banking.model,Transaction,66,0,0,0,27,0,14,0,14,0
+BankingManagementSystem,com.banking.model,CurrentAccount,8,0,0,0,2,0,1,0,1,0
+BankingManagementSystem,com.banking.model,SavingsAccount,11,0,0,0,4,0,2,0,2,0
+BankingManagementSystem,com.banking.operations,BankingOperations,590,551,32,26,143,134,28,14,5,8

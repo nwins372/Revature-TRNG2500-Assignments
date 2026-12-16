@@ -1,2 +1,5 @@
 classpath:/Users/winstonnguyen/.m2/repository/com/mysql/mysql-connector-j/8.3.0/mysql-connector-j-8.3.0.jar	2495536:1705352827000
 classpath:/Users/winstonnguyen/.m2/repository/com/google/protobuf/protobuf-java/3.25.1/protobuf-java-3.25.1.jar	1875070:1700088488000
+classpath:/Users/winstonnguyen/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar	41125:1644327230000
+classpath:/Users/winstonnguyen/.m2/repository/ch/qos/logback/logback-classic/1.2.11/logback-classic-1.2.11.jar	231851:1646514865000
+classpath:/Users/winstonnguyen/.m2/repository/ch/qos/logback/logback-core/1.2.11/logback-core-1.2.11.jar	448764:1646514816000
