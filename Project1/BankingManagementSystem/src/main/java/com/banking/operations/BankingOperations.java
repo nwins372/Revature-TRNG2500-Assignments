@@ -11,6 +11,7 @@ import java.time.format.FormatStyle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.sql.SQLIntegrityConstraintViolationException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,10 +24,11 @@ import com.banking.utility.AccountNumberGenerator;
 import com.banking.model.Customer;
 import com.banking.model.Transaction;
 
+
 public class BankingOperations implements BankOperations {
 
     private static final Logger LOG = LoggerFactory.getLogger(BankingOperations.class);
-
+    private static final int MAX_ACCOUNT_NUMBER_ATTEMPTS = 5;
     private final DBConnection db;
 
     public BankingOperations() {
@@ -123,34 +125,33 @@ public class BankingOperations implements BankOperations {
             throw e;
         }
 
-        // Note: accounts.account_number is AUTO_INCREMENT in the schema, so the DB assigns it.
-        // AccountNumberGenerator is called here as a candidate but not inserted (kept as a future extension point).
-        String sql = "INSERT INTO accounts (customer_id, account_type, balance, created_date) VALUES (?, ?, 0.00, ?)";
-        long accountNumber = AccountNumberGenerator.generateAccountNumber();
-        LOG.debug("createAccount: generated candidate accountNumber={}", accountNumber);
-        try (
-            Connection conn = db.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-        ) {
-            ps.setInt(1, customerId);
-            ps.setString(2, accountType);
-            ps.setDate(3, java.sql.Date.valueOf(java.time.LocalDate.now()));
-            ps.executeUpdate();
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) {
-                    long assigned = keys.getLong(1);
-                    LOG.info("createAccount: success, customerId={}, accountNumber={} (db-assigned)",
-                            customerId, assigned);
-                    return assigned;
-                }
+        // Insert the app-generated account number explicitly, retrying on the (astronomically rare)
+        // PRIMARY KEY collision. Uniqueness is enforced by the DB constraint — no SELECT pre-check.
+        String sql = "INSERT INTO accounts (account_number, customer_id, account_type, balance, created_date) "
+                   + "VALUES (?, ?, ?, 0.00, ?)";
+
+        for (int attempt = 1; attempt <= MAX_ACCOUNT_NUMBER_ATTEMPTS; attempt++) {
+            long accountNumber = AccountNumberGenerator.generateAccountNumber();
+            try (Connection conn = db.getConnection();
+                 PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                ps.setLong(1, accountNumber);
+                ps.setInt(2, customerId);
+                ps.setString(3, accountType);
+                ps.setDate(4, java.sql.Date.valueOf(java.time.LocalDate.now()));
+                ps.executeUpdate();
+
+                LOG.info("createAccount: success, customerId={}, accountNumber={}", customerId, accountNumber);
+                return accountNumber;
+
+            } catch (SQLIntegrityConstraintViolationException dup) {
+                LOG.warn("createAccount: accountNumber collision on attempt {} (number={}), retrying",
+                        attempt, accountNumber);
+                // loop and retry with a fresh generated number
             }
-        } catch (SQLException e) {
-            LOG.error("createAccount: insert failed, customerId={}, accountType={}",
-                    customerId, accountType, e);
-            throw e;
         }
-        LOG.warn("createAccount: insert executed but no generated key returned, customerId={}", customerId);
-        return -1;
+        throw new SQLException("Could not generate a unique account number after "
+                + MAX_ACCOUNT_NUMBER_ATTEMPTS + " attempts");
     }
 
     /**
@@ -452,10 +453,10 @@ public class BankingOperations implements BankOperations {
 
             } catch (Exception e) {
                 // Any failure at any step rolls back every change made so far.
-                LOG.error("transfer: failed and rolling back, reference={}, from={}, to={}, amount={}",
+                LOG.error("transfer: failed and rolling back, from={}, to={}, amount={}",
                         ref, fromAccount, toAccount, amount, e);
                 conn.rollback();
-                LOG.info("transfer: rollback complete, reference={}", ref);
+                LOG.info("transfer: rollback complete", ref);
                 throw e;
             }
         }
