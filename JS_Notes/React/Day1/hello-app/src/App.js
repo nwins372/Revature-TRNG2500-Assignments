@@ -7,10 +7,14 @@ import CounterIssue from "./components/CounterIssue/CounterIssue";
 import CounterClass from './components/CounterClass/CounterClass';
 import Counter from "./components/CounterState/CounterState";
 import UseRefDemo from "./components/Ref/UseRefDemo";
+import AppHoc from "./components/HOCStudent/AppHOC";
+import withInterestCalculator from './components/Calculator/withInterestCalculator';
+import SimpleInterest from './components/Calculator/SimpleInterest';
+
+const EnhancedSimpleInterest = withInterestCalculator(SimpleInterest);
 function App() {
   return (
     <div className="App">
-      <h2>Homepage</h2>
       {/* <Welcome />
       <LoginStyling></LoginStyling>
       <Login username="admin" password="whatever" meow="test"></Login>
@@ -18,7 +22,9 @@ function App() {
       {/* <CounterIssue></CounterIssue> */}
       {/* <CounterClass></CounterClass> */}
       {/* <Counter></Counter> */}
-      <UseRefDemo></UseRefDemo>
+      {/* <UseRefDemo></UseRefDemo> */}
+      {/* <AppHoc></AppHoc> */}
+      <EnhancedSimpleInterest principal={10000} rate={5} time={10} />
     </div>
   );
 }
