@@ -2,6 +2,7 @@ import logo from './logo.svg';
 import './App.css';
 import Home from "./components/Home/Home";
 import Product from "./components/Product/Product";
+import ProductAdd from "./components/Product/ProductAdd";
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
 function App() {
@@ -11,14 +12,17 @@ function App() {
           <nav>
                <Link to="/">Home</Link> |
                <Link to="/products">Product List</Link>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/" element={<Product />} />
-
-              </Routes>
-              </nav>
+              <Link to="/products/new">     New Product</Link>
+        </nav>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Product />} />
+          <Route path="/products/new" element={<ProductAdd />} />
+        </Routes>
+              
 
       </BrowserRouter>
+      {/* <Product></Product> */}
     </div>
   );
 }

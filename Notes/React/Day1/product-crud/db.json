@@ -1,0 +1,31 @@
+{
+  "products": [
+    {
+      "id": 2,
+      "pname": "Mobile",
+      "price": 25000,
+      "pName": "Appale"
+    },
+    {
+      "pname": "Tablett",
+      "price": "3500",
+      "id": "3",
+      "pName": "Hello"
+    },
+    {
+      "pName": "Sandwich",
+      "price": 200,
+      "id": "LQr5sMj"
+    },
+    {
+      "pName": "Charger",
+      "price": "6",
+      "id": "vr2ia4h"
+    },
+    {
+      "pName": "Banana",
+      "price": 0.75,
+      "id": "nE8nTn0"
+    }
+  ]
+}
