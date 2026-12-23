@@ -6,17 +6,19 @@ import Product from "./components/Product/Product";
 import CounterIssue from "./components/CounterIssue/CounterIssue";
 import CounterClass from './components/CounterClass/CounterClass';
 import Counter from "./components/CounterState/CounterState";
+import UseRefDemo from "./components/Ref/UseRefDemo";
 function App() {
   return (
     <div className="App">
       <h2>Homepage</h2>
-      <Welcome />
+      {/* <Welcome />
       <LoginStyling></LoginStyling>
       <Login username="admin" password="whatever" meow="test"></Login>
-      <Product></Product>
+      <Product></Product> */}
       {/* <CounterIssue></CounterIssue> */}
       {/* <CounterClass></CounterClass> */}
-      <Counter></Counter>
+      {/* <Counter></Counter> */}
+      <UseRefDemo></UseRefDemo>
     </div>
   );
 }
