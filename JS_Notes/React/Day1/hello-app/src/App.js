@@ -10,6 +10,9 @@ import UseRefDemo from "./components/Ref/UseRefDemo";
 import AppHoc from "./components/HOCStudent/AppHOC";
 import withInterestCalculator from './components/Calculator/withInterestCalculator';
 import SimpleInterest from './components/Calculator/SimpleInterest';
+import AppContext from './components/ContextDemo/AppContext';
+import LoginControl from './components/LoginControl/LoginControl';
+import LoginUncontrolled from './components/LoginUncontrolled/LoginUncontrolled';
 
 const EnhancedSimpleInterest = withInterestCalculator(SimpleInterest);
 function App() {
@@ -24,7 +27,10 @@ function App() {
       {/* <Counter></Counter> */}
       {/* <UseRefDemo></UseRefDemo> */}
       {/* <AppHoc></AppHoc> */}
-      <EnhancedSimpleInterest principal={10000} rate={5} time={10} />
+      {/* <EnhancedSimpleInterest principal={10000} rate={5} time={10} /> */}
+      {/* <AppContext/> */}
+      {/* <LoginControl/> */}
+      <LoginUncontrolled></LoginUncontrolled>
     </div>
   );
 }
