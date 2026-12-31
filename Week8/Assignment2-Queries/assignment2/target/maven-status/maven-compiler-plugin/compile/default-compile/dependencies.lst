@@ -1,0 +1,5 @@
+classpath:/Users/winstonnguyen/.m2/repository/org/hibernate/orm/hibernate-core/6.5.3.Final/hibernate-core-6.5.3.Final.jar	11792828:1726677317000
+classpath:/Users/winstonnguyen/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar	165250:1645787726000
+classpath:/Users/winstonnguyen/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar	28607:1648723059000
+classpath:/Users/winstonnguyen/.m2/repository/com/mysql/mysql-connector-j/8.4.0/mysql-connector-j-8.4.0.jar	2533399:1714206002000
+classpath:/Users/winstonnguyen/.m2/repository/com/google/protobuf/protobuf-java/3.25.1/protobuf-java-3.25.1.jar	1875070:1700088488000
