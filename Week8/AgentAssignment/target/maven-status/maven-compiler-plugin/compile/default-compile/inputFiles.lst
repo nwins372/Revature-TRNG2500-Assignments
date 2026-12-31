@@ -1,0 +1,11 @@
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/controller/ProductController.java
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/exception/InvalidProductException.java
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/ProductManagementApplication.java
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/exception/ProductNotFoundException.java
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/exception/GlobalExceptionHandler.java
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/dto/ProductResponse.java
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/service/ProductService.java
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/entity/Product.java
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/exception/DuplicateProductException.java
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/dto/ProductRequest.java
+/Users/winstonnguyen/Documents/GitHub/Revature-TRNG2500-Assignments/Week8/AgentAssignment/src/main/java/com/example/product/repository/ProductRepository.java
